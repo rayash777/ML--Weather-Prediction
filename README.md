@@ -4,84 +4,82 @@ To write a program to predict daily temperature , PM2.5 pollution level and Ener
 
 ## Problem Statement and Dataset
 
-The main objective of this project is to implement the Random Forest Algorithm for weather prediction. The dataset contains weather details such as temperature, humidity, and wind speed. Using these input features, the model predicts whether rain will occur or not. The Random Forest model is trained using the dataset and used to make accurate weather predictions
+
 
 ## Equipments Required:
 1. Hardware – PCs
 2. Anaconda – Python 3.7 Installation / Jupyter notebook
 
 ## Algorithm
-1. Import the required libraries and create the weather dataset.
-
-2. Select the input features and target variable from the dataset.
-
-3. Create the Random Forest Classifier model.
-
-4. Train the model using the given weather data.
-
-5. Predict the weather result and display the prediction output.
+1.Algorithm:
+2.Import the required libraries such as Pandas and RandomForestClassifier.
+3.Create a dataset containing temperature, humidity and weather conditions.
+4.Separate the input features and target variable.
+5.Train the Random Forest Classifier using the dataset.
+6.Predict the weather condition and display the output.
 
 
 ## Program:
 ```
 /*
 Program to implement the Random Forest Algorithm to predict daily temperature , PM2.5 pollution level and Energy based on environmental sensor data.
-Developed by: Gayathri D
-RegisterNumber: 212224220028
+Developed by: RAHUL RP
+Register Number: 212224240125
 
-import numpy as np
+# Step 1: Import libraries
 import pandas as pd
-from sklearn.model_selection import train_test_split, cross_val_score
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from google.colab import files
+from sklearn.ensemble import RandomForestClassifier
 
+# Step 2: Upload dataset
+uploaded = files.upload()
+df = pd.read_csv(next(iter(uploaded)))
 
-data = {
-    'Humidity': [60, 65, 70, 75, 80, 85, 90, 55, 50, 45],
-    'Pressure': [1012, 1010, 1008, 1005, 1003, 1001, 1000, 1015, 1018, 1020],
-    'WindSpeed': [5, 6, 7, 5, 4, 3, 2, 6, 7, 8],
-    'Temperature': [30, 29, 28, 27, 26, 25, 24, 31, 32, 33],
-    'PM2.5': [80, 85, 90, 95, 100, 110, 120, 70, 65, 60],
-    'Energy': [200, 210, 220, 230, 240, 250, 260, 190, 185, 180]
-}
+# Step 3: Clean column names
+df.columns = df.columns.str.strip()
+df.columns = df.columns.str.lower()
 
-df = pd.DataFrame(data)
+# Step 4: Display dataset
+print("Weather Dataset:")
+print(df.head())
 
+print("\nAvailable Columns:")
+print(df.columns.tolist())
 
-X = df[['Humidity', 'Pressure', 'WindSpeed']]
-y = df[['Temperature', 'PM2.5', 'Energy']]  # multi-output regression
+# Step 5: Select input and output
+X = df[['temperature', 'humidity']]
+y = df['weather']
 
+# Step 6: Create Random Forest model
+model = RandomForestClassifier(
+    n_estimators=100,
+    random_state=42
+)
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+# Step 7: Train model
+model.fit(X, y)
 
+print("\nModel Training Completed Successfully")
 
-model = RandomForestRegressor(n_estimators=100, random_state=42)
-model.fit(X_train, y_train)
+# Step 8: Predict weather
+new_data = pd.DataFrame({
+    'temperature': [29],
+    'humidity': [65]
+})
 
+prediction = model.predict(new_data)
 
-y_pred = model.predict(X_test)
-
-
-mae = mean_absolute_error(y_test, y_pred)
-rmse = np.sqrt(mean_squared_error(y_test, y_pred))
-r2 = r2_score(y_test, y_pred)
-
-print("Mean Absolute Error (MAE):", mae)
-print("Root Mean Squared Error (RMSE):", rmse)
-print("R2 Score:", r2)
-
-cv_scores = cross_val_score(model, X, y, cv=5, scoring='r2')
-print("\nCross Validation R2 Scores:", cv_scores)
-print("Average CV Score:", cv_scores.mean())
+print("\nTemperature: 29")
+print("Humidity: 65")
+print("Predicted Weather:", prediction[0])
 
 */
 ```
 
 ## Output:
+<img width="922" height="314" alt="image" src="https://github.com/user-attachments/assets/4a30a994-7ba1-4a2a-b27c-ca18f7f63098" />
 
-<img width="1097" height="152" alt="Screenshot 2026-05-11 204756" src="https://github.com/user-attachments/assets/a8564fe9-2e4a-4e86-9569-d1333d1b8e63" />
 
 
 ## Result:
-
-The Random Forest Algorithm successfully predicted daily temperature, PM2.5 pollution level, and energy consumption accurately using environmental sensor data.
+Thus, the Random Forest Algorithm was successfully implemented using Python to predict weather conditions based on temperature and humidity.
